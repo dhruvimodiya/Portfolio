@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST='{"components/sections/About.tsx -> @/components/ui/Lanyard":{"id":7998,"files":["static/css/f23865837e6b4f98.css","static/chunks/b536a0f1.69f32031a30e6297.js","static/chunks/998.e9d1d377ff965737.js"]}}';

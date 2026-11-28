@@ -1,0 +1,448 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Instrument+Serif:ital@0;1&family=Syne:wght@400..800&display=swap');
+
+/* ─────────────────────────────────────────────────────────
+   GLOBAL STYLES
+   Portfolio — Dhruvi Modiya
+   ───────────────────────────────────────────────────────── */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.instrument-serif-regular {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.instrument-serif-italic {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ── Design Tokens ── */
+:root {
+  --bg: #030303;
+  --surface: #0b0b0b;
+  --ink: #f1eee8;
+  --muted: #aaa9a4;
+  --accent: #ff8c59;
+  --line: rgba(204, 220, 245, 0.14);
+  --gutter: clamp(24px, 5vw, 88px);
+
+  --font-sans: "DM Sans", "DM Sans Fallback";
+  --font-display: "Instrument Serif", "Instrument Serif Fallback";
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Lenis Smooth Scroll ── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ── Base Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 450;
+}
+
+p {
+  line-height: 1.75;
+}
+
+/* Accent italic — replicating reference pattern */
+em {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a,
+button,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ── Eyebrow / Label Typography ── */
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 1.2px;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.65;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Section Label ── */
+.section-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: clamp(32px, 4vw, 56px);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(32px, 4vw, 56px);
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 1.2px;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ── Line Mask Reveal ── */
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* ── Scroll Progress Bar ── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 999;
+  pointer-events: none;
+}
+
+/* ── Live Dot ── */
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 6px;
+  animation: pulse-dot 2s ease-in-out infinite;
+  vertical-align: middle;
+}
+
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 140, 89, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 140, 89, 0);
+  }
+}
+
+/* ── Skip Link (Accessibility) ── */
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 20px;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 12px 20px;
+  z-index: 100;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ── Motion Toggle ── */
+.motion-toggle {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  background: rgba(13, 13, 13, 0.75);
+  z-index: 50;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.motion-toggle:hover {
+  color: var(--ink);
+  border-color: rgba(204, 220, 245, 0.28);
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ── Chapter / Section spacing ── */
+.chapter {
+  padding: clamp(80px, 10vw, 140px) var(--gutter);
+}
+
+/* ── Utility: muted text ── */
+.text-muted {
+  color: var(--muted);
+}
+
+/* ── Utility: accent ── */
+.text-accent {
+  color: var(--accent);
+}
+
+/* ══════════════════════════════════════════════════════════
+   LIGHT THEME — comprehensive overrides
+   Every hardcoded dark color below gets remapped to its
+   semantic light-mode equivalent.
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Page base ── */
+html.light body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+/* ── Smooth transitions on theme change ── */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Disable double transitions on elements that already have their own */
+[class*="transition"],
+[class*="animate"],
+canvas,
+video,
+img,
+svg {
+  transition-property: none;
+}
+
+/* ── Ink text: #f1eee8 → var(--ink) ── */
+html.light [class*="text-[#f1eee8]"] { color: var(--ink) !important; }
+html.light [class*="text-[#d5d0c8]"] { color: #2a2724 !important; }
+html.light [class*="text-[#bbb]"]    { color: #666 !important; }
+html.light [class*="text-white"]     { color: var(--ink) !important; }
+html.light [class*="text-white/95"]  { color: rgba(17,16,15,0.95) !important; }
+html.light [class*="text-white/80"]  { color: rgba(17,16,15,0.75) !important; }
+
+/* ── Muted text: #aaa9a4 → var(--muted) ── */
+html.light [class*="text-[#aaa9a4]"]    { color: var(--muted) !important; }
+html.light [class*="text-[#aaa9a4]/70"] { color: rgba(94,91,85,0.7) !important; }
+html.light [class*="text-[#aaa9a4]/90"] { color: rgba(94,91,85,0.9) !important; }
+html.light [class*="text-[#777]"]       { color: #888 !important; }
+html.light [class*="text-[#9e9d98]"]    { color: #888 !important; }
+
+/* ── Dark card/pill/button backgrounds ── */
+html.light [class*="bg-[#030303]"]  { background-color: var(--bg) !important; }
+html.light [class*="bg-[#050505]"]  { background-color: #f1ede6 !important; }
+html.light [class*="bg-[#0b0b0b]"]  { background-color: #ffffff !important; }
+html.light [class*="bg-[#0c0b0a]"]  { background-color: rgba(255,255,255,0.88) !important; }
+html.light [class*="bg-[#0d0c0b]"]  { background-color: rgba(255,255,255,0.9) !important; }
+html.light [class*="bg-[#0e0d0c]"]  { background-color: rgba(255,255,255,0.96) !important; }
+html.light [class*="bg-[#11100f]"]  { background-color: #f3efe9 !important; }
+html.light [class*="bg-[#121110]"]  { background-color: #eceae5 !important; }
+html.light [class*="bg-[#141210]"]  { background-color: #e8e4dd !important; }
+html.light [class*="bg-[#141210]/60"] { background-color: rgba(232,228,221,0.6) !important; }
+html.light [class*="bg-[#1a1816]"]  { background-color: #dedad3 !important; }
+html.light [class*="bg-[#1c1a18]"]  { background-color: #d6d2cb !important; }
+
+/* ── Transparent whites → transparent darks ── */
+html.light [class*="bg-white/[0.02]"] { background-color: rgba(0,0,0,0.025) !important; }
+html.light [class*="bg-white/[0.03]"] { background-color: rgba(0,0,0,0.03) !important; }
+html.light [class*="bg-white/[0.04]"] { background-color: rgba(0,0,0,0.04) !important; }
+html.light [class*="bg-white/[0.05]"] { background-color: rgba(0,0,0,0.05) !important; }
+html.light [class*="bg-white/[0.06]"] { background-color: rgba(0,0,0,0.06) !important; }
+html.light [class*="bg-white/5"]      { background-color: rgba(0,0,0,0.04) !important; }
+html.light [class*="bg-white/15"]     { background-color: rgba(0,0,0,0.08) !important; }
+html.light [class*="bg-black/[0.06]"] { background-color: rgba(0,0,0,0.06) !important; }
+html.light [class*="bg-black/60"]     { background-color: rgba(0,0,0,0.04) !important; }
+
+/* ── Borders: white alphas → black alphas ── */
+html.light [class*="border-white/[0.08]"] { border-color: rgba(0,0,0,0.07) !important; }
+html.light [class*="border-white/[0.14]"] { border-color: rgba(0,0,0,0.1) !important; }
+html.light [class*="border-white/[0.15]"] { border-color: rgba(0,0,0,0.1) !important; }
+html.light [class*="border-white/15"]     { border-color: rgba(0,0,0,0.1) !important; }
+html.light [class*="border-white/12"]     { border-color: rgba(0,0,0,0.09) !important; }
+html.light [class*="border-[#e7e1d5]"]    { border-color: rgba(0,0,0,0.1) !important; }
+html.light [class*="border-[#ccdcf5]"]    { border-color: rgba(0,0,0,0.1) !important; }
+
+/* ── Hover text ── */
+html.light [class*="hover:text-white"]:hover      { color: #0c0b0a !important; }
+html.light [class*="hover:text-[#f1eee8]"]:hover  { color: #0c0b0a !important; }
+
+/* ── Hero section ── */
+html.light section#top {
+  background-color: var(--bg);
+}
+
+/* ── About section stat chips ── */
+html.light .about-chip {
+  background-color: rgba(0,0,0,0.04);
+  border-color: rgba(0,0,0,0.09);
+}
+
+/* ── Projects: card backgrounds ── */
+html.light [class*="bg-[#070609]"] { background-color: #f0ece6 !important; }
+
+/* ── Footer ── */
+html.light footer  {
+  background-color: #f0ece5 !important;
+}
+
+/* ── Backdrop blur containers ── */
+html.light [class*="backdrop-blur"] {
+  --tw-backdrop-blur: blur(16px);
+}
+
+/* ── Motion toggle ── */
+html.light .motion-toggle {
+  background: rgba(255,255,255,0.88);
+  border-color: rgba(0,0,0,0.1);
+  color: var(--muted);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+}
+html.light .motion-toggle:hover {
+  color: var(--ink);
+  border-color: rgba(0,0,0,0.18);
+}
+
+/* ── Scroll progress ── */
+html.light #scroll-progress {
+  background: var(--accent);
+}
+
+/* ── Gradient text in hero headline ── */
+html.light .bg-clip-text {
+  background: linear-gradient(to right, #2a1800, #ff6a2b, #2a1800) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+/* ── AnimatedHeroGrid: dark grid lines → light ── */
+html.light canvas { opacity: 0.6; }
+
+/* ── Approach cards hover ── */
+html.light [class*="hover:bg-[#121110]"]:hover {
+  background-color: #e8e4dd !important;
+}
+
+/* ── Approach / Skills number icon ── */
+html.light [class*="bg-white/[0.02]"] {
+  background-color: rgba(0,0,0,0.03) !important;
+}
+
+/* ── Shadow helpers ── */
+html.light [class*="shadow-[0_12px_36px_rgba(0,0,0,"] {
+  box-shadow: 0 8px 28px rgba(0,0,0,0.07) !important;
+}
+html.light [class*="shadow-2xl"] {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important;
+}
+html.light [class*="shadow-[0_4px_20px"] {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important;
+}
+
+/* ── Topline bar in Hero ── */
+html.light section#top [class*="text-white"]:not([class*="text-white/"]) {
+  color: var(--muted) !important;
+}
